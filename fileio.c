@@ -31,6 +31,7 @@ void savePlanToFile(const char *filename, const char *subject, int totalTime, st
         fprintf(fptr, " - Difficulty: %d/5\n", topics[i].difficulty);
         fprintf(fptr, " - Priority: %d/5\n", topics[i].priority);
         fprintf(fptr, " - Score: %d\n", topics[i].score);
+        fprintf(fptr, " - Raw score: %d\n", topics[i].rawScore);
         fprintf(fptr, " - TIME ALLOCATED: %d min\n", topics[i].allocatedTime);
         fprintf(fptr, "--------------------\n");
     }
@@ -68,6 +69,7 @@ int loadLastSession(const char *filename, struct Topic *topics, int maxTopics, i
                 topics[count].difficulty = 0;
                 topics[count].priority = 0;
                 topics[count].score = 0;
+                topics[count].rawScore = -1;
                 topics[count].allocatedTime = 0;
             }
             count++;
@@ -83,8 +85,16 @@ int loadLastSession(const char *filename, struct Topic *topics, int maxTopics, i
             t->priority = value;
         else if (sscanf(line, " - Score: %d", &value) == 1)
             t->score = value;
+        else if (sscanf(line, " - Raw score: %d", &value) == 1)
+            t->rawScore = value;
         else if (sscanf(line, " - TIME ALLOCATED: %d", &value) == 1)
             t->allocatedTime = value;
+    }
+
+    int loaded = (count > maxTopics)? maxTopics : count;
+    for (int i = 0; i < loaded; i++){
+        if (topics[i].rawScore < 0)
+            topics[i].rawScore = topics[i].score;
     }
 
     fclose(fptr);

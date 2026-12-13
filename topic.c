@@ -28,6 +28,7 @@ void inputTopic(struct Topic *topic){
     topic->difficulty = readInt("Enter difficulty (1-5): ", 1, 5);
     topic->priority   = readInt("Enter priority (1-5): ", 1, 5);
     topic->score      = readInt("Enter previous score (0-100): ", 0, 100);
+    topic->rawScore = topic->score; // Stores the original score for later.
     topic->allocatedTime = 0;
 }
 

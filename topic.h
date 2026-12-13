@@ -6,6 +6,7 @@ struct Topic{
     int difficulty;
     int priority;
     int score;
+    int rawScore;
     int allocatedTime;
 };
 
