@@ -168,7 +168,7 @@ int countTrainingExamples(const char *filename){
             continue;
         }
 
-        if (sscanf(line, "Topic %d: %49[^\n]", &n, name) == 1){
+        if (sscanf(line, "Topic %d: %49[^\n]", &n, name) == 2){
             if (nowCount < MAX_PAIR_TOPICS){
                 strcpy(now[nowCount].name, name);
                 now[nowCount].difficulty = 0;
