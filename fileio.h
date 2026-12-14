@@ -9,4 +9,7 @@ void savePlanToFile(const char *filename, const char *subject, int totalTime, st
 // Load plan from file.
 int loadLastSession(const char *filename, struct Topic *topics, int maxTopics, int *sessions);
 
+// Count how many training examples (pairs of sessions) the file holds.
+int countTrainingExamples(const char *filename);
+
 #endif

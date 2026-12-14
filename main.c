@@ -63,6 +63,7 @@ int main()
     for (int i = 0; i < prevCount; i++){
         printf("[LOADED] %s | Difficulty: %d | Priority: %d | Score: %d | Time: %d min\n", prevTopics[i].name, prevTopics[i].difficulty, prevTopics[i].priority, prevTopics[i].score, prevTopics[i].allocatedTime);
     }
+    printf("Training examples so far: %d\n", countTrainingExamples(filename));
 
     printf("Enter Time available (in minutes):- ");
 
